@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lyvia Marcelino | Nutricionista</title>
+
+  <style>
+    :root {
+      --accent: #2f6e4a;
+      --gold: #c9a84d;
+      --muted: #6b6b6b;
+      --bg: #fbfbf8;
+    }
+
+    body {
+      margin: 0;
+      font-family: Montserrat, Arial, sans-serif;
+      background: var(--bg);
+      color: #222
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 20px
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 0;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(6px);
+      z-index: 50
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent)
+    }
+
+    .nav-links a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 600
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      padding: 10px 16px;
+      color: #fff;
+      border-radius: 10px;
+      text-decoration: none
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: url('img/lyvia.jpg');
+
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, .35)
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      color: white;
+      padding: 20px
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      margin-bottom: 10px
+    }
+
+    .hero-content p {
+      font-size: 1.25rem;
+      max-width: 700px;
+      margin: 10px auto
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 12px;
+      padding: 12px 30px;
+      border-radius: 40px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer
+    }
+
+    .primary {
+      background: var(--accent);
+      color: white
+    }
+
+    .secondary {
+      border: 2px solid white;
+      color: white
+    }
+
+    section {
+      padding: 70px 0;
+      text-align: center
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 15px
+    }
+
+    .texto {
+      max-width: 760px;
+      margin: 10px auto;
+      color: var(--muted)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+      margin-top: 25px
+    }
+
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .06)
+    }
+
+    .icon {
+      font-size: 35px;
+      margin-bottom: 10px;
+      color: var(--accent)
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      margin-top: 25px
+    }
+
+    .step {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+      border-left: 5px solid var(--accent)
+    }
+
+    .step h3 {
+      margin: 0;
+      color: var(--accent)
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      margin-top: 25px
+    }
+
+    .result-box {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .06)
+    }
+
+    .result-box b {
+      font-size: 1.4rem;
+      color: var(--gold)
+    }
+
+    .two-col {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center
+    }
+
+    .clinic-photo img {
+      width: 420px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .1)
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 20px
+    }
+
+    .tcard {
+      background: white;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .06)
+    }
+
+    .stars {
+      color: #f5c06b;
+      font-size: 1.2rem;
+      margin-bottom: 6px
+    }
+
+    .contact-box {
+      background: white;
+      max-width: 780px;
+      margin: auto;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .06)
+    }
+
+    .final-msg {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 40px
+    }
+
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      background: var(--accent);
+      color: white;
+      padding: 14px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .2)
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      margin-top: 40px;
+      color: var(--muted);
+      background: white
+    }
+
+    @media(max-width:900px) {
+      .nav-links {
+        display: none
+      }
+    }
+
+    /* --- Modern Enhancements --- */
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    section {
+      background: #ffffff;
+      padding: 60px 30px;
+      margin: 40px auto;
+      border-radius: 18px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.08);
+      max-width: 1100px;
+    }
+
+    img {
+      border-radius: 14px;
+    }
+
+    button,
+    .nav-cta,
+    a.nav-cta {
+      transition: 0.3s;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    button:hover,
+    .nav-cta:hover {
+      opacity: .8;
+      transform: scale(1.03);
+    }
+
+    .hero {
+      background-size: cover !important;
+      background-position: center !important;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(120deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2));
+    }
+
+    .hero * {
+      position: relative;
+      z-index: 2;
+    }
+
+
+    body {
+      background: linear-gradient(135deg, #7CE2B3, #3FB8AF, #1C7C7D);
+      background-attachment: fixed;
+      color: #ffffff;
+    }
+
+    section {
+      background: rgba(255, 255, 255, 0.12) !important;
+      backdrop-filter: blur(10px);
+      color: #fff !important;
+    }
+
+
+    body,
+    body * {
+      color: #000 !important;
+    }
+
+    section {
+      background: rgba(255, 255, 255, 0.85) !important;
+      color: #000 !important;
+    }
+  </style>
+
+  <style>
+    /* Strong override: garantir texto branco na primeira tela (hero) */
+    .hero,
+    .hero *,
+    .hero h1,
+    .hero h2,
+    .hero h3,
+    .hero p,
+    .hero a,
+    .hero .container,
+    .hero .button,
+    .hero .nav-cta {
+      color: #ffffff !important;
+      fill: #ffffff !important;
+      stroke: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6) !important;
+    }
+
+    /* If headings use very large font-size and are set via inline style, force white too */
+    [class*="hero"] [style*="color"] {
+      color: #fff !important;
+      -webkit-text-fill-color: #fff !important;
+    }
+
+    /* Make sure buttons with dark backgrounds keep readable label */
+    .hero .nav-cta,
+    .hero .button {
+      background: rgba(0, 0, 0, 0.35) !important;
+      color: #fff !important;
+    }
+
+    /* If there are SVG icons with fill set, override */
+    .hero svg * {
+      fill: #fff !important;
+      stroke: #fff !important;
+    }
+  </style>
+
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap' rel='stylesheet'>
+
+  <style>
+    .hero,
+    .hero * {
+      color: #000 !important;
+      text-shadow: none !important;
+    }
+  </style>
+
+
+  <style>
+    section:first-of-type,
+    section:first-of-type * {
+      color: #000 !important;
+      text-shadow: none !important;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <div class="logo">Lyvia Marcelino</div>
+      <div class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#como-funciona">Como Funciona</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#contato">Contato</a>
+        <a class="nav-cta" href="https://wa.me/5518981614744">Agendar</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Lyvia Marcelino</h1>
+      <p>Nutricionista Clínica & Esportiva · Pós-graduada em Nutrição Esportiva</p>
+      <p>CRN-3 · 41.375 — Há mais de 11 anos transformando vidas através da alimentação.</p>
+      <a class="btn primary" href="https://wa.me/5518981614744">Agendar Consulta</a>
+    </div>
+  </header>
+
+  <section id="sobre">
+    <h2>Sobre a Profissional</h2>
+    <p class="texto">
+      Atendimento humanizado, baseado em evidências e 100% personalizado para cada pessoa.
+      Especialista em nutrição clínica, estética e esportiva, ajudando mulheres e homens a
+      conquistarem saúde, energia e autoestima.
+    </p>
+  </section>
+
+  <section id="especialidades">
+    <h2>Especialidades</h2>
+    <div class="container grid">
+      <div class="card">
+        <div class="icon">⚖️</div>
+        <h3>Emagrecimento</h3>
+        <p>Protocolos inteligentes para perda de peso sustentável.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🧠</div>
+        <h3>Modulação Metabólica</h3>
+        <p>Resistência à insulina · Fadiga · Hormônios.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💆‍♀️</div>
+        <h3>Nutrição Estética</h3>
+        <p>Pele, cabelo, retenção e inflamação.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🏋🏻‍♀️</div>
+        <h3>Nutrição Esportiva</h3>
+        <p>Hipertrofia · Performance · Recuperação.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <h2>Como Funciona o Atendimento</h2>
+    <div class="container steps">
+      <div class="step">
+        <h3>1 • Avaliação completa</h3>
+        <p>Histórico, hábitos, sintomas e exames.</p>
+      </div>
+      <div class="step">
+        <h3>2 • Plano Individualizado</h3>
+        <p>Estratégias alimentares feitas sob medida.</p>
+      </div>
+      <div class="step">
+        <h3>3 • Suporte pelo WhatsApp</h3>
+        <p>Dúvidas, ajustes e acompanhamento contínuo.</p>
+      </div>
+      <div class="step">
+        <h3>4 • Reavaliação</h3>
+        <p>Acompanhamento da evolução e otimizações.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultados">
+    <h2>Resultados Reais</h2>
+    <div class="container results">
+      <div class="result-box"><b>-12kg</b>
+        <p>em 3 meses com plano sustentável.</p>
+      </div>
+      <div class="result-box"><b>+ Energia</b>
+        <p>relatos de melhora no dia a dia.</p>
+      </div>
+      <div class="result-box"><b>+ Performance</b>
+        <p>melhora em treinos e recuperação.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="clinica">
+    <h2>A Clínica</h2>
+    <div class="container two-col">
+      <div>
+        <p class="texto">Espaço moderno e acolhedor planejado para atendimentos presenciais e online.</p>
+        <p class="texto"><b>Endereço:</b> Rua Antônio Marinho Carvalho Filho, 7-23</p>
+        <p class="texto"><b>WhatsApp:</b> (18) 98161-4744</p>
+      </div>
+      <div class="clinic-photo">
+        <img src="img/local.png" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section id="depoimentos">
+    <h2>Depoimentos</h2>
+    <div class="container testimonials">
+      <div class="tcard">
+        <div class="stars">⭐⭐⭐⭐⭐</div>“Nunca tive um acompanhamento tão humano e tão completo.”
+      </div>
+      <div class="tcard">
+        <div class="stars">⭐⭐⭐⭐⭐</div>“Mudou meu corpo, minha energia e minha autoestima.”
+      </div>
+      <div class="tcard">
+        <div class="stars">⭐⭐⭐⭐⭐</div>“Profissional impecável e extremamente dedicada.”
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <h2>Contato</h2>
+    <div class="contact-box">
+      <p><b>WhatsApp:</b> (18) 98161-4744</p>
+      <a class="btn primary" href="https://wa.me/5518981614744">Enviar Mensagem</a>
+    </div>
+  </section>
+
+  <p class="final-msg">“Transformando vidas através da nutrição — com ciência, cuidado e propósito.”</p>
+
+  <a class="fab" href="https://wa.me/5518981614744">Whatsapp</a>
+
+  <img src="img/img1.png" alt="" style="width:300px; display:block; margin:20px auto;">
+
+  <img src="img/img2.png" alt="" style="width:300px; display:block; margin:20px auto;">
+
+
+  <section id="checklist" style="margin-top:60px;">
+    <h2 style="font-size:2rem; font-weight:700; text-align:center; margin-bottom:10px;">
+      Se você se reconhece aqui,<br>este método é para você
+    </h2>
+    <p style="text-align:center; max-width:600px; margin:0 auto 40px; color:#555;">
+      Se você marcar uma ou mais alternativas abaixo, o método é para você.
+    </p>
+
+    <div
+      style="background:#f5f5f5; padding:30px; border-radius:20px; box-shadow:0 6px 20px rgba(0,0,0,0.06); max-width:700px; margin:auto;">
+      <label style="display:flex; gap:14px; margin-bottom:18px; font-size:1.05rem;">
+        <input type="checkbox" style="transform:scale(1.4);"> Já tentei de tudo, mas meu corpo continua o mesmo.
+      </label>
+      <label style="display:flex; gap:14px; margin-bottom:18px; font-size:1.05rem;">
+        <input type="checkbox" style="transform:scale(1.4);"> Me esforço, mas não vejo resultado.
+      </label>
+      <label style="display:flex; gap:14px; margin-bottom:18px; font-size:1.05rem;">
+        <input type="checkbox" style="transform:scale(1.4);"> Quero emagrecer sem depender de fórmulas genéricas.
+      </label>
+      <label style="display:flex; gap:14px; margin-bottom:18px; font-size:1.05rem;">
+        <input type="checkbox" style="transform:scale(1.4);"> Preciso de um plano que funcione com a minha rotina.
+      </label>
+      <label style="display:flex; gap:14px; margin-bottom:18px; font-size:1.05rem;">
+        <input type="checkbox" style="transform:scale(1.4);"> Estou cansado de seguir dietas que funcionam só por um
+        tempo.
+      </label>
+      <label style="display:flex; gap:14px; margin-bottom:18px; font-size:1.05rem;">
+        <input type="checkbox" style="transform:scale(1.4);"> Quero entender por que meu corpo não responde como
+        deveria.
+      </label>
+      <label style="display:flex; gap:14px; margin-bottom:18px; font-size:1.05rem;">
+        <input type="checkbox" style="transform:scale(1.4);"> Quero um plano baseado nos meus exames e na minha rotina.
+      </label>
+    </div>
+  </section>
+  <footer>© 2025 Lyvia Marcelino — Nutrição Clínica & Esportiva</footer>
+
+
+
+
+
+</body>
+
+</html>
